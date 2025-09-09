@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-ch">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="title" content="3D Cube - For Crush">
+    <title>Happy Birthday! | 3D Cube - For Crush</title>
+	<link rel="stylesheet" href="./css/program.css">
+</head>
+
+<body>
+    <!-- Birthday Page -->
+    <div id="birthday-page">
+        <div class="birthday-content">
+            <h1>Happy Birthday!</h1>
+            <p>On this special day, I've created something just for you. Click the surprise button to reveal your gift!</p>
+            <button id="surprise-btn">Surprise!</button>
+        </div>
+    </div>
+
+    <!-- Cube Page (initially hidden) -->
+    <div id="cube-page">
+        <div class="hearts" id="hearts-container"></div>
+        
+        <div class="title">
+            Happiest Birthday Seemi 💗
+        </div>
+
+        <div class="cube">
+            
+            <div class="outer-cube">
+                <div class="outer-top">
+                    <img src="./images/1.jpeg" />
+                </div>
+                <div class="outer-bottom">
+                    <img src="./images/2.jpeg" />
+                </div>
+                <div class="outer-front">
+                    <img src="./images/3.jpeg" />
+                </div>
+                <div class="outer-back">
+                    <img src="./images/4.jpeg" />
+                </div>
+                <div class="outer-left">
+                    <img src="./images/5.jpeg" />
+                </div>
+                <div class="outer-right">
+                    <img src="./images/6.jpeg" />
+                </div>
+            </div>
+            
+            <div class="inner-cube">
+                <div class="inner-top">
+                    <img src="./images/7.jpeg" />
+                </div>
+                <div class="inner-bottom">
+                    <img src="./images/8.jpeg" />
+                </div>
+                <div class="inner-front">
+                    <img src="./images/1.jpeg" />
+                </div>
+                <div class="inner-back">
+                    <img src="./images/2.jpeg" />
+                </div>
+                <div class="inner-left">
+                    <img src="./images/3.jpeg" />
+                </div>
+                <div class="inner-right">
+                    <img src="./images/4.jpeg" />
+                </div>
+            </div>
+        </div>
+        <div>
+            <div class="message">
+                <div class="tip">
+                    click on the cube to expand it!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-music" loop>
+        <source src="Tum Ho Toh.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Audio Controls -->
+    <div id="audio-controls">
+        <button id="toggle-sound">🔇</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const birthdayPage = document.getElementById('birthday-page');
+            const surpriseBtn = document.getElementById('surprise-btn');
+            const cubePage = document.getElementById('cube-page');
+            const body = document.body;
+            const bgMusic = document.getElementById('bg-music');
+            const toggleSoundBtn = document.getElementById('toggle-sound');
+            const heartsContainer = document.getElementById('hearts-container');
+            
+            let musicPlaying = false;
+            
+            // Create floating hearts
+            function createHearts() {
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.animation = `float ${6 + Math.random() * 10}s linear infinite`;
+                    heart.style.animationDelay = Math.random() * 5 + 's';
+                    heartsContainer.appendChild(heart);
+                }
+            }
+            
+            createHearts();
+            
+            // Handle surprise button click
+            surpriseBtn.addEventListener('click', function() {
+                // Fade out birthday page
+                birthdayPage.style.opacity = '0';
+                birthdayPage.style.visibility = 'hidden';
+                
+                // Show cube page
+                body.classList.add('cube-active');
+                
+                // Play background music
+                bgMusic.play()
+                    .then(() => {
+                        musicPlaying = true;
+                        toggleSoundBtn.textContent = '🔊';
+                    })
+                    .catch(error => {
+                        console.log('Autoplay prevented:', error);
+                        // User interaction is required in some browsers
+                        toggleSoundBtn.style.display = 'block';
+                    });
+            });
+            
+            // Toggle sound
+            toggleSoundBtn.addEventListener('click', function() {
+                if (musicPlaying) {
+                    bgMusic.pause();
+                    toggleSoundBtn.textContent = '🔇';
+                } else {
+                    bgMusic.play();
+                    toggleSoundBtn.textContent = '🔊';
+                }
+                musicPlaying = !musicPlaying;
+            });
+            
+            // Initially hide the toggle sound button
+            toggleSoundBtn.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>
